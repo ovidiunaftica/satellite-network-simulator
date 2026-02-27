@@ -1,0 +1,42 @@
+Pentru implementarea temei am folosit 2 structuri
+struct satelit reprezinta reateaua de sateliti sub forma unui arbore binar si are frecventa, numele satelitului(nume) si pointeri catre copii(left,right)
+a doua structura este minheap si are urmatoarele elemente:
+size- numarul de elemente
+maxHeapSize- capacitatea maxima a heap ului
+elem- vecyor de pointeri catre sateliti
+Pentru implementarea cerintelor in special la prima am facut mai multe functii asemanatoare cu cele din laborator:
+    createHeap: creeaza si initializeaza un minheap cu capacitatea specififcata(data ca parametru) si returneza heap ul creat
+    createNode: creeaza un nod nou in satelit si returneaza nodul creat.
+    siftDown/siftUp: aceste functii mentin proprietatea de minheap prin schimbarea elementelor daca este nevoie
+siftDown coboara elementul de pe pozitia idx(index) pana gaseste pozitia corecta
+siftUp urca elementul de pe pozitia idx pana gaseste pozitia corecta
+se compara dupa frecventa, iar daca frecventele sunt egale se compara lexicografic(strcmp) numeele
+    insert: insereaza un nou satelit in heap. intai verifica daca heap ul este plin si ii creste dimensiunea daca este necesar
+adauga elemntul nou la sfarsit si aplica siftUp pentru a mentine proprietatea de minHeap.
+    extractMin: extrage si returneaza satelitul cu frecventa minima inlocuieste radacina cu ultimul element si aplica siftDown pentru proprietatea de minheap
+returneaza radacina initiala a heap ului
+
+    cerinta1: pentru aceasta cerinta am creat o functie in care se citesc toti satelitii cu frecventele lor si acestia sunt adaugati intr un minHeap
+se extrag doi sateliti cu frecventele cele mai mici si se creeaza un nod parinte cu proprietatea din enunt( frecventa suma frecventelor celor 2 ai numele concatenarea dintrele numele copiilor)\
+daca doi sateliti au aceeasi frecventa cel cu numele lexicografic mai mic devine copilul stang
+iar daca frecventele sunt diferite cel cu frecventa mai mica devine copilul stang
+    functia returneaza pointer catre radacina
+    iar apoi se afiseaza pe nivele cu ajutorul functiilor
+    afisareLaUnNivel: afiseaza doar nodurile de pe un nivel specific
+daca nivelul este 1 afiseaza nodul curent. altfel apeleaza recursiv pentru copilul stang si drept cu un nivel mai mic(nivel-1)
+daca nodul este null se opreste
+afisarePeNivele: afiseaza tot arborele nivel cu nivel
+    calculeaz ainaltimea totala cu functia getheight
+    pentru fiecare nivel de la 1 la inaltime apeleaza afisareLaUnNivel pentru a afisa nodurile de pe nivelul curent si adauga un newline dupa fiecare nivel
+
+    cerinta2: construieste arborele folosind cerinta1
+pentru fiecare secventa de 0 si 1 porneste de la radacina si se duce in stanga daca este 0 respectiv in dreapta daca este 1
+cand ajung la o frunza afisez numele si revin la radacina si continui pana termin secventa
+    
+    cerinta3: construiesc arborele cu ajutorul cerintei 1 si pentru fiecare satelit:
+caut satelitul in arbore folosind functia cautareDupaNume(care cauta recursiv un satelit dupa nume in arbore si returneaza 1 daca a fost gasit satelitul sau 0 altfel)
+pornind de la radacina determin calea: daca satelitul se afla in stanga adaug 0 , iar daca satelitul se afla in dreapta adaug 1 si continui in acest mod pana ajung la satelit
+    
+    cerinta4: construiesc arborele cu functia de la cerinta 1 si pornind de la radacin cobor:
+verific daca toti satelitii cautati se afla in stanga sau in dreapta. 
+daca toti sunt intr o parte coboara in acea directie, iar daca sunt si in dreapta si in  stanga nodul curent este cel cautat
